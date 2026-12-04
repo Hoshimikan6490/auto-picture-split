@@ -54,28 +54,15 @@ function startWatching() {
 		awaitWriteFinish: true,
 	});
 
+	// 'ready' より前にハンドラを登録しておく(未登録だとプロセスが落ちる)
+	watcher.on('error', (error) => console.error('監視エラー:', error));
+
 	// 監視するファイル変更イベント
 	watcher.on('ready', function () {
 		watcher
 			.on('add', (filePath) => logChange('ファイル作成', filePath))
 			.on('change', (filePath) => logChange('ファイル変更', filePath))
-			.on('unlink', (filePath) => logChange('ファイル削除', filePath))
-			.on('rename', (oldPath, newPath) => {
-				// 名前変更や移動を扱う
-				fs.access(newPath, fs.constants.F_OK, (err) => {
-					if (err) {
-						// 新しいパスが存在しない場合は削除とみなす
-						logChange('ファイル削除', oldPath);
-					} else {
-						// 新しいパスが存在する場合は移動または名前変更とみなす
-						logChange(
-							'ファイル移動/名前変更',
-							`旧パス: ${oldPath}, 新パス: ${newPath}`,
-						);
-					}
-				});
-			})
-			.on('error', (error) => console.error('監視エラー:', error));
+			.on('unlink', (filePath) => logChange('ファイル削除', filePath));
 	});
 
 	console.log(`監視を開始しました: ${dirToWatch}`);

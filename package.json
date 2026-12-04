@@ -9,8 +9,11 @@
 	"scripts": {
 		"start": "node index.js"
 	},
+	"engines": {
+		"node": ">=22.22"
+	},
 	"dependencies": {
-		"chokidar": "^5.0.0",
-		"exiftool-vendored": "^39.0.1"
+		"chokidar": "^6.0.0",
+		"exiftool-vendored": "^39.4.0"
 	}
 }
